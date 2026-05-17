@@ -1,0 +1,17 @@
+{
+  "name": "Beauty by Tipha WIX Sales",
+  "short_name": "Tipha Sales",
+  "description": "Mobile sales tracker for Beauty by Tipha WIX products.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f3ef",
+  "theme_color": "#14151a",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

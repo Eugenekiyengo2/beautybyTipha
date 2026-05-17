@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14151a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tipha Sales" />
+    <title>Beauty by Tipha WIX Sales</title>
+    <link rel="manifest" href="./manifest.json?v=9" />
+    <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=9" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WIX products sales app</p>
+          <h1>Beauty by Tipha</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="exportCsv" type="button" title="Export CSV" aria-label="Export CSV">
+            <span aria-hidden="true">↓</span>
+          </button>
+          <button class="icon-button" id="openSettings" type="button" title="Settings" aria-label="Settings">
+            <span aria-hidden="true">S</span>
+          </button>
+          <button class="primary-button" id="newSaleButton" type="button">New sale</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Sales summary">
+        <article class="metric">
+          <span>Total revenue</span>
+          <strong id="totalRevenue">UGX 0</strong>
+        </article>
+        <article class="metric">
+          <span>Profit</span>
+          <strong id="totalProfit">UGX 0</strong>
+        </article>
+        <article class="metric">
+          <span>Orders</span>
+          <strong id="totalOrders">0</strong>
+        </article>
+        <article class="metric">
+          <span>Average sale</span>
+          <strong id="averageSale">UGX 0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel entry-panel" id="entryPanel">
+          <div class="section-title">
+            <h2 id="formTitle">Add sale</h2>
+            <button class="ghost-button hidden" id="cancelEdit" type="button">Cancel</button>
+          </div>
+
+          <form id="saleForm" autocomplete="off">
+            <label>
+              Date
+              <input id="date" name="date" type="date" required />
+            </label>
+            <label>
+              Customer name optional
+              <input id="customer" name="customer" type="text" placeholder="e.g. Amina or leave blank" />
+            </label>
+            <datalist id="productList">
+              <option value="WIX Bamboo Soap"></option>
+              <option value="WIX pomegranate Soap"></option>
+              <option value="WIX Kojiic Soap"></option>
+              <option value="WIX body wash"></option>
+              <option value="WIX cocoa butter Big"></option>
+              <option value="WIX cocoa butter Small"></option>
+              <option value="WIX Sunscreen"></option>
+              <option value="WIX Lumi Glow"></option>
+              <option value="WIX Essence Cream"></option>
+              <option value="Vitamin E gel"></option>
+              <option value="Hydric Serum"></option>
+              <option value="Toner"></option>
+              <option value="WIX coffee scrub"></option>
+              <option value="Lemon and Shea butter"></option>
+              <option value="Agarn Oil"></option>
+              <option value="Cocoa Serum"></option>
+              <option value="Lemon Serum"></option>
+              <option value="Acne Gel"></option>
+              <option value="Cotton Pads"></option>
+            </datalist>
+            <section class="items-section" aria-label="Products bought">
+              <div class="section-title compact-title">
+                <h2>Products</h2>
+                <button class="ghost-button" id="addItem" type="button">Add product</button>
+              </div>
+              <div class="sale-items" id="saleItems"></div>
+            </section>
+            <label>
+              Payment status
+              <select id="status" name="status">
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </label>
+            <button class="primary-button full-width" type="submit" id="submitSale">Save sale</button>
+          </form>
+        </aside>
+
+        <section class="main-column">
+          <div class="panel controls-panel">
+            <label class="search-field">
+              Search
+              <input id="search" type="search" placeholder="Customer or product" />
+            </label>
+            <label>
+              Status
+              <select id="statusFilter">
+                <option value="All">All</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </label>
+            <label>
+              From
+              <input id="fromDate" type="date" />
+            </label>
+            <label>
+              To
+              <input id="toDate" type="date" />
+            </label>
+          </div>
+
+          <section class="panel chart-panel" aria-label="Revenue by day">
+            <div class="section-title">
+              <h2>Revenue trend</h2>
+              <p id="chartCaption">Last sales by date</p>
+            </div>
+            <canvas id="revenueChart" width="960" height="280"></canvas>
+          </section>
+
+          <section class="panel table-panel">
+            <div class="section-title">
+              <h2>Sales</h2>
+              <p id="resultCount">0 records</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Revenue</th>
+                    <th>Profit</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="salesTable"></tbody>
+              </table>
+            </div>
+            <p class="empty-state hidden" id="emptyState">No sales match the current view.</p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <section class="receipt-sheet hidden" id="receiptSheet" aria-label="Issued receipt" aria-live="polite">
+      <div class="receipt-card">
+        <div class="section-title">
+          <h2>Receipt issued</h2>
+          <button class="ghost-button" id="closeReceipt" type="button">Close</button>
+        </div>
+        <div class="receipt-preview" id="receiptPreview"></div>
+        <div class="receipt-actions">
+          <button class="primary-button" id="shareReceipt" type="button">Share receipt</button>
+          <button class="ghost-button" id="saveReceipt" type="button">Save receipt</button>
+          <button class="ghost-button" id="copyReceipt" type="button">Copy text</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-sheet hidden" id="settingsSheet" aria-label="Settings">
+      <div class="settings-card">
+        <div class="section-title">
+          <h2>Settings</h2>
+          <button class="ghost-button" id="closeSettings" type="button">Close</button>
+        </div>
+
+        <div class="settings-group">
+          <h3>Data control</h3>
+          <p>Sales are saved on this device in the browser. Use these controls to save a copy or remove local app data.</p>
+          <div class="settings-stat">
+            <span>Saved sales</span>
+            <strong id="settingsSalesCount">0</strong>
+          </div>
+          <button class="primary-button full-width" id="settingsExportData" type="button">Save data file</button>
+          <button class="ghost-button full-width" id="settingsRestoreSamples" type="button">Restore sample data</button>
+          <button class="danger-button full-width" id="settingsClearData" type="button">Delete all sales data</button>
+          <p class="settings-note" id="settingsMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="mobile-tabbar" aria-label="Mobile actions">
+      <button id="mobileNewSale" type="button">Add</button>
+      <button id="mobileViewSales" type="button">Sales</button>
+      <button id="mobileExportCsv" type="button">Save File</button>
+      <button id="mobileSettings" type="button">Settings</button>
+    </nav>
+
+    <script src="./app.js?v=9"></script>
+  </body>
+</html>
